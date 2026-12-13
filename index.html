@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arr0 | DJ for events in Connecticut and New England</title>
-<meta name="claude:search" content="A one-page website for a Connecticut DJ who plays school dances, restaurants, weddings, private parties and community events across New England. Visitors browse event types, photos, music links and a recording studio for rent, then send a booking inquiry through a form. Dark indigo page with a red and blue glow over a hexagon pattern where a few tiles slowly light up, with animated buttons and sections that slide in on scroll, echoing the DJ's business card.">
+<meta name="claude:search" content="A one-page website for a Connecticut DJ who plays school dances, restaurants, weddings, private parties and community events across New England. Visitors browse event types, photos, music links and a recording studio for rent, then send a booking inquiry through a form. Dark indigo page with a red and blue glow over a hexagon pattern where a few tiles slowly light up, with a spinning record logo you can drag to scratch, a record that slides out of the music player, animated buttons and sections that slide in on scroll, echoing the DJ's business card.">
 <meta name="description" content="Arr0 is a DJ based in Connecticut playing school dances, weddings, restaurants, private parties and community events across New England. Book a date or rent the studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,8 +149,9 @@ form .btn{justify-self:start}
 footer{padding:36px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 /* motion */
-.logo svg{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.logo:hover svg{transform:rotate(360deg)}
+.logo svg{cursor:grab;touch-action:none;overflow:visible}
+.logo svg.grab{cursor:grabbing}
+.logo svg:hover{filter:drop-shadow(0 0 18px rgba(236,74,51,.55))}
 .logo .ch{display:inline-block;margin-right:.035em}
 .go .logo .ch,.go .logo svg,.go .hero-in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .go .logo .ch:nth-child(2){animation-delay:.07s}.go .logo .ch:nth-child(3){animation-delay:.14s}
@@ -185,6 +186,28 @@ label:focus-within{color:var(--ink)}
 .contact a{background:linear-gradient(90deg,var(--red),var(--blue)) 0 100%/0 2px no-repeat;transition:background-size .35s}
 .contact a:hover{background-size:100% 2px;text-decoration:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;clip-path:none}.btn{transform:none}}
+/* record sliding out of the player like a sleeve */
+.music{overflow:hidden}
+.playwrap{position:relative;padding-right:min(180px,30%)}
+.player{position:relative;z-index:1;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.deck{position:absolute;top:50%;right:0;width:min(340px,62%);aspect-ratio:1;transform:translate(-55%,-50%);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s}
+.playwrap.in .deck{transform:translate(0,-50%)}
+.vinyl{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,var(--night) 0 2.2%,var(--red) 2.5% 30%,#0c0c10 30.5% 32%,transparent 32.5%),
+  repeating-radial-gradient(circle,#0e0e13 0 1.2px,#1a1a22 1.6px 3px),#0e0e13;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.6);animation:spin 1.8s linear infinite}
+.vinyl span{font-family:Saira;font-stretch:125%;font-weight:900;font-size:clamp(14px,2vw,20px);color:#fff;transform:translateY(-130%)}
+.sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 30deg,transparent 0 20deg,rgba(255,255,255,.12) 35deg,transparent 55deg 200deg,rgba(255,255,255,.09) 215deg,transparent 235deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 32%,#000 33%);mask:radial-gradient(circle,transparent 0 32%,#000 33%)}
+.playwrap:hover .vinyl{animation-duration:.9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:820px){.playwrap{padding-right:90px}.deck{width:200px}}
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+@media(prefers-reduced-motion:reduce){.vinyl,body::after{animation:none!important}.deck{transform:translate(0,-50%)!important}}
 </style>
 </head>
 <body>
@@ -206,14 +229,15 @@ label:focus-within{color:var(--ink)}
   <canvas class="hex" id="floor" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <div class="logo" aria-label="ARR0"><span class="ch">A</span><span class="ch">R</span><span class="ch">R</span><svg viewBox="0 0 100 100" aria-hidden="true">
+      <div class="logo" aria-label="ARR0"><span class="ch">A</span><span class="ch">R</span><span class="ch">R</span><svg viewBox="0 0 100 100" id="disc" aria-hidden="true"><g id="discG">
         <circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width="7"/>
         <circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
         <circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
         <circle cx="50" cy="50" r="13" fill="var(--red)"/>
         <circle cx="50" cy="50" r="3" fill="var(--night)"/>
         <path d="M50 16a34 34 0 0 1 30 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-      </svg></div>
+        <path d="M50 84a34 34 0 0 1 -30 -18" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+      </g></svg></div>
       <h1 class="hero-in">DJ for school dances, weddings, parties and community events</h1>
       <p class="hero-in">Based in Connecticut. Booking across New England.</p>
       <div class="actions hero-in">
@@ -258,8 +282,11 @@ label:focus-within{color:var(--ink)}
       <p class="lede">Original tracks on Spotify and Apple Music.</p>
       <div class="links" id="musicLinks"></div>
     </div>
+    <div class="playwrap">
+    <div class="deck" aria-hidden="true"><div class="vinyl"><span>ARR0</span></div><div class="sheen"></div></div>
     <div class="player" id="player">
       <iframe src="https://open.spotify.com/embed/artist/5snHnnyL8ehC3hFyw5XxgO?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Arr0 on Spotify"></iframe>
+    </div>
     </div>
   </div>
 </section>
@@ -432,8 +459,38 @@ label:focus-within{color:var(--ink)}
   // ---- Motion ----
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.body.classList.add('go');
+
+  // ---- The O is a record: always spinning, speeds up with scroll, drag to scratch ----
+  {
+    const svg = $('disc'), g = $('discG');
+    const BASE = calm ? 0 : 90;           // degrees per second (~15 rpm, easy on the eyes)
+    let ang = 0, vel = BASE, drag = null, lastT = performance.now(), lastY = scrollY;
+    const center = () => { const r = svg.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    const angAt = e => { const [cx, cy] = center(); return Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI; };
+    svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); svg.classList.add('grab'); drag = {a: angAt(e), t: performance.now()}; vel = 0; });
+    svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const a = angAt(e), now = performance.now();
+      let d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+      ang += d; vel = d / Math.max(now - drag.t, 1) * 1000; drag = {a, t: now};
+    });
+    const up = () => { drag = null; svg.classList.remove('grab'); };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    addEventListener('scroll', () => { if (!calm) { vel += (scrollY - lastY) * 6; lastY = scrollY; } }, {passive: true});
+    const tick = now => {
+      const dt = Math.min((now - lastT) / 1000, .05); lastT = now;
+      if (!drag) { vel += (BASE - vel) * Math.min(dt * 1.6, 1); ang += vel * dt; }
+      vel = Math.max(-2400, Math.min(2400, vel));
+      g.setAttribute('transform', `rotate(${ang % 360} 50 50)`);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  // record slides out of the player when the music section shows up
+  const pw = document.querySelector('.playwrap');
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { pw.classList.add('in'); o.disconnect(); } }, {threshold: .35}).observe(pw);
   // reveal on scroll
-  document.querySelectorAll('section h2, section .lede, .rows li, .strip > *, .player, .links, .studio ul, .rate, .contact p, form > label, form > .btn').forEach(el => {
+  document.querySelectorAll('section h2, section .lede, .rows li, .strip > *, .links, .studio ul, .rate, .contact p, form > label, form > .btn').forEach(el => {
     el.classList.add('rv');
     const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
     if (el.matches('.rows li, .strip > *, form > label')) el.style.setProperty('--d', Math.min(sib, 6) * 0.07 + 's');
