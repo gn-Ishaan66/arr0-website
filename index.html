@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arr0 | DJ for events in Connecticut and New England</title>
-<meta name="claude:search" content="A one-page website for a Connecticut DJ who plays school dances, restaurants, weddings, private parties and community events across New England. Visitors browse event types, photos, music links and a recording studio for rent, then send a booking inquiry through a form. Dark indigo page with a red and blue glow over a hexagon pattern where a few tiles slowly light up, echoing the DJ's business card.">
+<meta name="claude:search" content="A one-page website for a Connecticut DJ who plays school dances, restaurants, weddings, private parties and community events across New England. Visitors browse event types, photos, music links and a recording studio for rent, then send a booking inquiry through a form. Dark indigo page with a red and blue glow over a hexagon pattern where a few tiles slowly light up, with animated buttons and sections that slide in on scroll, echoing the DJ's business card.">
 <meta name="description" content="Arr0 is a DJ based in Connecticut playing school dances, weddings, restaurants, private parties and community events across New England. Book a date or rent the studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,12 +38,32 @@ nav{position:sticky;top:0;z-index:10;background:rgba(15,18,41,.86);backdrop-filt
 nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
 nav .mark{font-family:Saira;font-stretch:125%;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.02em}
 nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
-nav ul a{text-decoration:none;color:var(--dim);font-size:15px}
-nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
-.btn:hover{background:#ff5d45}
+nav ul a{position:relative;text-decoration:none;color:var(--dim);font-size:15px;transition:color .2s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--blue));transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+nav ul a:hover,nav ul a.on{color:var(--ink)}
+nav ul a:hover::after,nav ul a.on::after{transform:none}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--red),var(--blue));transform-origin:0 50%;transform:scaleX(0)}
+nav .wrap{transition:height .3s}
+nav.small .wrap{height:52px}
+.btn{--mx:0px;--my:0px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit;
+  transform:translate(var(--mx),var(--my));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,color .25s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--red),var(--blue));transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .25s}
+.btn:hover{box-shadow:0 10px 28px -8px rgba(236,74,51,.65)}
+.btn:hover::before{transform:none}
+.btn:hover::after{opacity:1}
+.btn:active{transform:translate(var(--mx),var(--my)) scale(.95);transition-duration:.08s}
 .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--ink)}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost:hover{color:var(--night);border-color:var(--ink);box-shadow:0 10px 28px -10px rgba(255,255,255,.35)}
+.btn .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.btn .eq i{width:3px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;transform:scaleY(.35);transition:transform .2s}
+.btn:hover .eq i{animation:eq .9s ease-in-out infinite}
+.btn:hover .eq i:nth-child(2){animation-delay:-.3s}.btn:hover .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.btn.sending{pointer-events:none}
+.btn.sending::before{transform:none;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.6}}
 nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 @media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
 
@@ -128,11 +148,48 @@ form .btn{justify-self:start}
 
 footer{padding:36px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+/* motion */
+.logo svg{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.logo:hover svg{transform:rotate(360deg)}
+.logo .ch{display:inline-block;margin-right:.035em}
+.go .logo .ch,.go .logo svg,.go .hero-in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.go .logo .ch:nth-child(2){animation-delay:.07s}.go .logo .ch:nth-child(3){animation-delay:.14s}
+.go .logo svg{animation:rise .9s .21s cubic-bezier(.2,.8,.2,1) both,spinin 1.4s .21s cubic-bezier(.2,.8,.2,1) both}
+.go h1.hero-in{animation-delay:.35s}.go p.hero-in{animation-delay:.45s}.go .actions.hero-in{animation-delay:.55s}.go figure.hero-in{animation:fadein 1.2s .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes spinin{from{rotate:-270deg}}
+@keyframes fadein{from{opacity:0;transform:scale(.96)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+h2.rv{clip-path:inset(0 100% 0 0);transform:none;transition:clip-path .9s cubic-bezier(.7,0,.2,1),opacity .2s}
+h2.rv.in{clip-path:inset(0 0 0 0)}
+.rows li{position:relative;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+.rows li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(236,74,51,.18),rgba(90,132,255,.12) 60%,transparent);opacity:0;transition:opacity .35s}
+.rows{position:relative;z-index:0}
+.rows h3{transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s}
+.rows li:hover::before{opacity:1}
+.rows li:hover h3{transform:translateX(14px);color:#fff}
+.strip>*{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.strip>*:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.4)}
+.strip img,.strip video{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.strip>*:hover img{transform:scale(1.06)}
+.strip-ctl button{transition:transform .2s,background .2s,border-color .2s}
+.strip-ctl button:hover{background:var(--ink);color:var(--night);transform:scale(1.08)}
+.strip-ctl button:active{transform:scale(.92)}
+.rate{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.rate:hover{border-color:rgba(255,255,255,.3)}
+input,select,textarea{transition:border-color .2s,background .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(90,132,255,.18)}
+label:focus-within{color:var(--ink)}
+.done.show{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.contact a{background:linear-gradient(90deg,var(--red),var(--blue)) 0 100%/0 2px no-repeat;transition:background-size .35s}
+.contact a:hover{background-size:100% 2px;text-decoration:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;clip-path:none}.btn{transform:none}}
 </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav"><span class="progress" id="prog"></span>
   <div class="wrap">
     <a class="mark" href="#top">ARR0</a>
     <ul>
@@ -149,7 +206,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <canvas class="hex" id="floor" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <div class="logo" aria-label="ARR0">ARR<svg viewBox="0 0 100 100" aria-hidden="true">
+      <div class="logo" aria-label="ARR0"><span class="ch">A</span><span class="ch">R</span><span class="ch">R</span><svg viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width="7"/>
         <circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
         <circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
@@ -157,14 +214,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <circle cx="50" cy="50" r="3" fill="var(--night)"/>
         <path d="M50 16a34 34 0 0 1 30 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
       </svg></div>
-      <h1>DJ for school dances, weddings, parties and community events</h1>
-      <p>Based in Connecticut. Booking across New England.</p>
-      <div class="actions">
+      <h1 class="hero-in">DJ for school dances, weddings, parties and community events</h1>
+      <p class="hero-in">Based in Connecticut. Booking across New England.</p>
+      <div class="actions hero-in">
         <a class="btn" href="#book">Book a date</a>
-        <a class="btn ghost" href="#music">Listen</a>
+        <a class="btn ghost" href="#music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Listen</a>
       </div>
     </div>
-    <figure>
+    <figure class="hero-in">
       <!-- Swap in the best photo from the Tuesday event: <img src="img/hero.jpg" alt="Arr0 behind the decks at ..."> -->
       <figcaption>Event photo goes here</figcaption>
     </figure>
@@ -371,6 +428,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   $('f-type').innerHTML = types.map(t => `<option>${esc(t)}</option>`).join('');
   document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => { $('f-type').value = a.dataset.type; }));
 
+
+  // ---- Motion ----
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('go');
+  // reveal on scroll
+  document.querySelectorAll('section h2, section .lede, .rows li, .strip > *, .player, .links, .studio ul, .rate, .contact p, form > label, form > .btn').forEach(el => {
+    el.classList.add('rv');
+    const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+    if (el.matches('.rows li, .strip > *, form > label')) el.style.setProperty('--d', Math.min(sib, 6) * 0.07 + 's');
+  });
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el => rio.observe(el));
+  // magnetic buttons + glow follows pointer
+  document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      b.style.setProperty('--gx', x + 'px'); b.style.setProperty('--gy', y + 'px');
+      if (!calm && e.pointerType === 'mouse') { b.style.setProperty('--mx', (x - r.width / 2) * .18 + 'px'); b.style.setProperty('--my', (y - r.height / 2) * .3 + 'px'); }
+    });
+    b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+  });
+  // studio card tilt
+  const rate = document.querySelector('.rate');
+  rate.addEventListener('pointermove', e => { if (calm || e.pointerType !== 'mouse') return; const r = rate.getBoundingClientRect(); rate.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); rate.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 8 + 'deg'); });
+  rate.addEventListener('pointerleave', () => { rate.style.setProperty('--rx', '0deg'); rate.style.setProperty('--ry', '0deg'); });
+  // nav: scroll progress, shrink, active section
+  const nav = $('nav'), prog = $('prog'), links = [...document.querySelectorAll('nav ul a')];
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    nav.classList.toggle('small', scrollY > 40);
+  };
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+  ['events', 'gallery', 'music', 'studio', 'book'].forEach(id => $(id) && sio.observe($(id)));
+
   let lastText = '';
   $('bookForm').addEventListener('submit', e => {
     e.preventDefault();
@@ -381,6 +474,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     }
     const v = id => $(id).value.trim() || '-';
     lastText = `Name: ${v('f-name')}\nContact: ${v('f-contact')}\nEvent: ${v('f-type')}\nDate: ${v('f-date')}\nTown or venue: ${v('f-place')}\nHeadcount: ${v('f-size')}\n\n${v('f-notes')}`;
+    const sb = $('bookForm').querySelector('button[type=submit]'); sb.classList.add('sending'); sb.textContent = 'Opening email…'; setTimeout(() => { sb.classList.remove('sending'); sb.textContent = 'Send inquiry'; }, 1400);
     $('doneText').textContent = lastText;
     $('done').classList.add('show');
     const subject = `Booking inquiry: ${v('f-type')} on ${v('f-date')}`;
