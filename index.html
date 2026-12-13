@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arr0 | DJ for events in Connecticut and New England</title>
-<meta name="claude:search" content="A one-page website for a Connecticut DJ who plays school dances, restaurants, weddings, private parties and community events across New England. Visitors browse event types, photos, music links and a recording studio for rent, then send a booking inquiry through a form. Dark indigo page with sweeping red and blue stage lights over a hexagon dance floor that lights up on the beat and under the pointer, echoing the DJ's business card.">
+<meta name="claude:search" content="A one-page website for a Connecticut DJ who plays school dances, restaurants, weddings, private parties and community events across New England. Visitors browse event types, photos, music links and a recording studio for rent, then send a booking inquiry through a form. Dark indigo page with a red and blue glow over a hexagon pattern where a few tiles slowly light up, echoing the DJ's business card.">
 <meta name="description" content="Arr0 is a DJ based in Connecticut playing school dances, weddings, restaurants, private parties and community events across New England. Book a date or rent the studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,24 +54,9 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
     radial-gradient(55% 70% at 95% 65%,rgba(90,132,255,.7),transparent 70%),
     var(--night)}
 .hex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.beams{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
-.beams i{position:absolute;top:-20%;width:70vmax;height:140%;transform-origin:50% 0;opacity:.5;filter:blur(6px)}
-.beams i:first-child{left:-10%;background:conic-gradient(from 168deg at 50% 0,transparent 0deg,rgba(236,74,51,.55) 12deg,transparent 24deg);animation:sweepL 7s ease-in-out infinite alternate}
-.beams i:last-child{right:-10%;background:conic-gradient(from 168deg at 50% 0,transparent 0deg,rgba(90,132,255,.55) 12deg,transparent 24deg);animation:sweepR 8.5s ease-in-out infinite alternate}
-@keyframes sweepL{from{transform:rotate(-28deg)}to{transform:rotate(22deg)}}
-@keyframes sweepR{from{transform:rotate(26deg)}to{transform:rotate(-24deg)}}
-.hero.drop .logo{animation:thump .18s ease-out}
-@keyframes thump{50%{transform:scale(1.025)}}
-.marquee{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid rgba(255,255,255,.2)}
-.marquee div{display:inline-flex;gap:0;animation:ticker 28s linear infinite;font-family:Saira;font-stretch:125%;font-weight:800;font-size:clamp(20px,3vw,30px)}
-.marquee span{padding:0 .6em}
-.marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px #fff}
-@keyframes ticker{to{transform:translateX(-50%)}}
-.hint{font-size:14px;color:var(--dim);margin-top:18px}
-@media(prefers-reduced-motion:reduce){.beams i,.marquee div{animation:none}}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:60px;padding-bottom:60px}
 .logo{font-family:Saira;font-stretch:125%;font-weight:900;font-size:clamp(88px,17vw,210px);line-height:.85;letter-spacing:-.01em;display:flex;align-items:center;margin:0 0 .12em}
-.logo svg{width:.78em;height:.78em;margin-left:.04em;animation:spin 6s linear infinite}
+.logo svg{width:.78em;height:.78em;margin-left:.04em;}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.logo svg{animation:none!important}html{scroll-behavior:auto}}
 .hero h1{font-size:clamp(26px,3.4vw,38px);font-stretch:110%;font-weight:700;max-width:18ch;margin-bottom:.5em}
@@ -87,8 +72,6 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .rows{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px;padding:26px 0;border-bottom:1px solid var(--line)}
 .rows h3{font-size:clamp(22px,2.6vw,30px)}
-.rows li:nth-child(odd) h3{color:#ff8a76}
-.rows li:nth-child(even) h3{color:#93acff}
 .rows p{color:var(--dim);margin:0}
 @media(max-width:700px){.rows li{grid-template-columns:1fr}}
 
@@ -164,7 +147,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <header class="hero" id="top">
   <canvas class="hex" id="floor" aria-hidden="true"></canvas>
-  <div class="beams" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
     <div>
       <div class="logo" aria-label="ARR0">ARR<svg viewBox="0 0 100 100" aria-hidden="true">
@@ -176,12 +158,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <path d="M50 16a34 34 0 0 1 30 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
       </svg></div>
       <h1>DJ for school dances, weddings, parties and community events</h1>
-      <p>Based in Connecticut and booking all over New England. Tell me what the night is for and I'll build the set around your crowd.</p>
+      <p>Based in Connecticut. Booking across New England.</p>
       <div class="actions">
-        <a class="btn" href="#book">Check a date</a>
-        <a class="btn ghost" href="#music">Hear a mix</a>
+        <a class="btn" href="#book">Book a date</a>
+        <a class="btn ghost" href="#music">Listen</a>
       </div>
-      <p class="hint" id="hint">Move across the floor to light it up.</p>
     </div>
     <figure>
       <!-- Swap in the best photo from the Tuesday event: <img src="img/hero.jpg" alt="Arr0 behind the decks at ..."> -->
@@ -190,12 +171,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div id="ticker"></div></div>
-
 <section class="events" id="events">
   <div class="wrap">
-    <h2>Events I play</h2>
-    <p class="lede">Every crowd is different. A middle school dance and a wedding reception need different music, different volume and a different kind of DJ, so I plan each one with you first.</p>
+    <h2>Events</h2>
     <ul class="rows" id="eventRows"></ul>
   </div>
 </section>
@@ -204,8 +182,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="wrap">
     <div class="head-row">
       <div>
-        <h2>From the booth</h2>
-        <p class="lede" style="margin:0">Recent events, live.</p>
+        <h2>Recent events</h2>
       </div>
       <div class="strip-ctl">
         <button type="button" id="prev" aria-label="Previous photo">‹</button>
@@ -220,8 +197,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <section class="music" id="music">
   <div class="wrap">
     <div>
-      <h2>Hear the sound</h2>
-      <p class="lede">My own tracks are out on streaming. Give them a listen before you book.</p>
+      <h2>Music</h2>
+      <p class="lede">Original tracks on Spotify and Apple Music.</p>
       <div class="links" id="musicLinks"></div>
     </div>
     <div class="player" id="player">
@@ -233,8 +210,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <section class="studio" id="studio">
   <div class="wrap">
     <div>
-      <h2>Rent the studio</h2>
-      <p class="lede">We're two high school seniors who built a professional-grade home studio in Connecticut, and we rent it out at prices other students can afford. Good for recording vocals, laying down a demo, or practicing a DJ set on real gear.</p>
+      <h2>Studio rental</h2>
+      <p class="lede">A professional-grade home studio in Connecticut, priced for students. Book it to record vocals, cut a demo or practice a DJ set.</p>
       <ul>
         <li>Recording and mixing sessions</li>
         <li>DJ practice time on our decks</li>
@@ -243,7 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     </div>
     <div class="rate">
       <strong>Rates on request</strong>
-      <p style="color:var(--dim)">Hourly and session pricing. Message us with what you want to record and when, and we'll send a quote.</p>
+      <p style="color:var(--dim)">Hourly and session pricing. Tell us what you want to record and when, and we'll send a quote.</p>
       <a class="btn" href="#book" data-type="Studio rental">Ask about the studio</a>
     </div>
   </div>
@@ -252,7 +229,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <!-- Testimonials: remove the "hidden" attribute once there are real quotes from clients. -->
 <section class="quotes" id="quotes" hidden>
   <div class="wrap">
-    <h2>What people said</h2>
+    <h2>Clients</h2>
     <div id="quoteList"></div>
   </div>
 </section>
@@ -261,7 +238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="wrap">
     <div class="contact">
       <h2>Book Arr0</h2>
-      <p class="lede">Send the date and a few details. We'll get back to you with availability and a price, usually within a day.</p>
+      <p class="lede">Send the date and a few details. We'll reply with availability and a price.</p>
       <p>Call or text <a href="tel:+18608980479">(860) 898-0479</a></p>
       <p>Email <a href="mailto:djarr0music@gmail.com">djarr0music@gmail.com</a></p>
       <p style="color:var(--dim)">Serving all of New England from Connecticut.</p>
@@ -296,11 +273,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 {
   // ---- Edit these lists to update the site ----
   const EVENTS = [
-    ['School dances', 'Proms, homecoming, semi-formals and spirit nights. I\'m a high school senior myself, so I know what students actually want to hear. Clean edits, and I go over the playlist and rules with your advisor first.'],
-    ['Weddings', 'Ceremony, cocktail hour and reception. I can run the mic for entrances and toasts and keep the floor full for every generation.'],
-    ['Restaurants and venues', 'Regular nights or one-off events. Background sets for dinner that build into a party when the room is ready.'],
-    ['Private parties', 'Birthdays, sweet sixteens, graduations, cultural celebrations and house parties. Bollywood, hip hop, pop, house and requests.'],
-    ['Teen nights and community events', 'Under-18 dance nights, cultural festivals, fundraisers and town events. All-ages sets that keep the floor moving.']
+    ['School dances', 'Prom, homecoming, semi-formals. Clean edits only, playlist cleared with your advisor ahead of time.'],
+    ['Weddings', 'Ceremony, cocktail hour and reception, with MC for entrances and toasts.'],
+    ['Restaurants and venues', 'Dinner sets and event nights, one-off or recurring.'],
+    ['Private parties', 'Birthdays, sweet sixteens, graduations and cultural celebrations.'],
+    ['Teen nights and community events', 'All-ages dances, festivals, fundraisers and town events.']
   ];
   const INSTAGRAM = 'https://www.instagram.com/arr0music/';
   const MUSIC = [                   // [label, url] - add real links
@@ -319,7 +296,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 
   // ---- Hex dance floor: cells light up on the beat and under the pointer ----
-  const BPM = 124;
+  const BPM = 30;
   const cv = $('floor'), hero = document.querySelector('.hero'), ctx = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const R = 46, W = Math.sqrt(3) * R, H = 1.5 * R;   // pointy-top hexes
@@ -343,7 +320,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     for (const k of cells) {
       hexPath(k.x, k.y, R - 2);
       if (k.glow > .02) { const [r, g, b] = COL[k.hue]; ctx.fillStyle = `rgba(${r},${g},${b},${k.glow * .55})`; ctx.fill(); }
-      ctx.strokeStyle = `rgba(255,255,255,${.13 + k.glow * .5})`; ctx.stroke();
+      ctx.strokeStyle = `rgba(255,255,255,${.1 + k.glow * .3})`; ctx.stroke();
     }
   };
   const light = (k, v, hue) => { k.glow = Math.max(k.glow, v); if (hue != null) k.hue = hue; };
@@ -353,14 +330,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     if (t - lastBeat > beatLen) {
       lastBeat = t; beatN++;
       const hue = beatN % 8 < 4 ? 0 : 1;
-      const n = Math.max(3, cells.length / 18 | 0);
-      for (let i = 0; i < n; i++) light(cells[Math.random() * cells.length | 0], .6 + Math.random() * .4, Math.random() < .75 ? hue : 1 - hue);
-      if (beatN % 4 === 0) { hero.classList.remove('drop'); void hero.offsetWidth; hero.classList.add('drop'); }
+      const n = Math.max(1, cells.length / 60 | 0);
+      for (let i = 0; i < n; i++) light(cells[Math.random() * cells.length | 0], .35 + Math.random() * .2, Math.random() < .75 ? hue : 1 - hue);
     }
     for (const k of cells) {
-      const d = Math.hypot(k.x - px, k.y - py);
-      if (d < R * 1.6) light(k, 1 - d / (R * 2.4));
-      k.glow *= .94;
+      k.glow *= .985;
     }
     draw();
     if (running) requestAnimationFrame(frame);
@@ -368,16 +342,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   let running = false;
   const start = () => { if (!running && !still) { running = true; requestAnimationFrame(frame); } };
   layout();
-  if (still) { cells.forEach(k => { if (Math.random() < .12) k.glow = .5; }); draw(); $('hint').hidden = true; }
+  if (still) { cells.forEach(k => { if (Math.random() < .12) k.glow = .5; }); draw(); }
   const ro = new ResizeObserver(() => { layout(); draw(); }); ro.observe(hero);
-  const move = e => { const b = cv.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; px = p.clientX - b.left; py = p.clientY - b.top; };
-  hero.addEventListener('pointermove', move);
-  hero.addEventListener('touchmove', move, {passive: true});
-  hero.addEventListener('pointerleave', () => { px = py = -1e4; });
   const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) start(); else running = false; }); io.observe(hero);
-  if (matchMedia('(hover: none)').matches) $('hint').textContent = 'Drag across the floor to light it up.';
 
-  $('ticker').innerHTML = [...EVENTS, ...EVENTS].map(e => `<span>${esc(e[0])}</span>`).join('') + [...EVENTS, ...EVENTS].map(e => `<span>${esc(e[0])}</span>`).join('');
 
   $('eventRows').innerHTML = EVENTS.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('');
 
