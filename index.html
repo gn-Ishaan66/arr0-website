@@ -226,6 +226,21 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
 @media(prefers-reduced-motion:reduce){.vinyl,body::after{animation:none!important}.deck{transform:translate(0,-50%)!important}}
+.info{background:var(--deep)}
+.info .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:Saira;font-stretch:112%;font-weight:700;font-size:clamp(18px,2vw,22px);transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);
+  background:radial-gradient(circle,var(--red) 0 3px,transparent 3.5px);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.faq summary:hover{color:#fff}
+.faq summary:hover::after{border-color:var(--ink)}
+.faq details[open] summary::after{transform:rotate(180deg);border-color:var(--red);background:radial-gradient(circle,var(--red) 0 5px,transparent 5.5px)}
+.faq p{color:var(--dim);margin:0;padding:0 40px 22px 0;max-width:62ch}
+.faq details[open] p{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+mark{background:rgba(255,214,0,.85);color:#111;padding:0 4px;border-radius:3px}
+@media(max-width:820px){.info .wrap{grid-template-columns:1fr;gap:20px}}
 </style>
 </head>
 <body>
@@ -238,6 +253,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#music">Music</a></li>
       <li><a href="#studio">Studio</a></li>
+      <li><a href="#info">Info</a></li>
     </ul>
     <a class="btn" href="#book">Book Arr0</a>
   </div>
@@ -324,6 +340,26 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
       <strong>Rates on request</strong>
       <p style="color:var(--dim)">Hourly and session pricing. Tell us what you want to record and when, and we'll send a quote.</p>
       <a class="btn" href="#book" data-type="Studio rental">Ask about the studio</a>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div>
+      <h2>Info for schools and parents</h2>
+      <p class="lede">The practical details, all in one place.</p>
+    </div>
+    <div class="faq">
+      <details><summary>How much does it cost?</summary><p>School dances start at <mark>$___</mark> for 3 hours. Weddings start at <mark>$___</mark>. Private parties start at <mark>$___</mark>. Each extra hour is <mark>$___</mark>. You get an exact quote once we know the date, the venue and how long you need.</p></details>
+      <details><summary>How do we hold a date?</summary><p>A <mark>___%</mark> deposit locks in your date. The rest is due <mark>on the day of the event</mark>. We take <mark>Venmo, Zelle, check or cash</mark>. Schools can pay by invoice or check.</p></details>
+      <details><summary>What's included?</summary><p>Speakers sized for your room, a DJ controller, a wireless mic for announcements, and <mark>dance floor lighting</mark>. If the venue already has a sound system, we can plug into it.</p></details>
+      <details><summary>Is the music clean?</summary><p>Yes, for every school event and anywhere kids are in the room. We play clean edits only, and an advisor or parent gets the playlist and a do-not-play list ahead of time. Requests on the night go through the same filter.</p></details>
+      <details><summary>Can we send requests or a do-not-play list?</summary><p>Yes. Send songs you want, songs you don't, and any must-play moments like a first dance or a senior walk. We plan the set around them.</p></details>
+      <details><summary>How early do you arrive?</summary><p>About an hour before start time to set up and sound check. Teardown takes about 30 minutes after the last song.</p></details>
+      <details><summary>How far do you travel?</summary><p>Anywhere in Connecticut at no extra charge. For the rest of New England there is a travel fee of <mark>$___</mark>, depending on distance.</p></details>
+      <details><summary>Do you have insurance?</summary><p><mark>Confirm with Neil. Many schools ask for a certificate of liability insurance. If you don't have it yet, delete this question for now.</mark></p></details>
+      <details><summary>Who runs Arr0?</summary><p>Neil (Arr0) is the DJ and Ishaan runs bookings. We're both high school seniors in Connecticut, so for school dances we know what students actually want to hear.</p></details>
     </div>
   </div>
 </section>
@@ -508,10 +544,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
   const pw = document.querySelector('.playwrap');
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { pw.classList.add('in'); o.disconnect(); } }, {threshold: .35}).observe(pw);
   // reveal on scroll
-  document.querySelectorAll('section h2, section .lede, .rows li, .strip > *, .links, .studio ul, .rate, .contact p, form > label, form > .btn').forEach(el => {
+  document.querySelectorAll('section h2, section .lede, .rows li, .strip > *, .links, .studio ul, .rate, .contact p, form > label, form > .btn, .faq details').forEach(el => {
     el.classList.add('rv');
     const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
-    if (el.matches('.rows li, .strip > *, form > label')) el.style.setProperty('--d', Math.min(sib, 6) * 0.07 + 's');
+    if (el.matches('.rows li, .strip > *, form > label, .faq details')) el.style.setProperty('--d', Math.min(sib, 6) * 0.07 + 's');
   });
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
   document.querySelectorAll('.rv').forEach(el => rio.observe(el));
@@ -537,7 +573,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
   };
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
   const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
-  ['events', 'gallery', 'music', 'studio', 'book'].forEach(id => $(id) && sio.observe($(id)));
+  ['events', 'gallery', 'music', 'studio', 'info', 'book'].forEach(id => $(id) && sio.observe($(id)));
 
   let lastText = '';
   $('bookForm').addEventListener('submit', e => {
